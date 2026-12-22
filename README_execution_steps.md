@@ -44,30 +44,6 @@ This script uses a **Gmail `+` aliasing strategy** to generate unique emails per
 
 ---
 
-## Test Data & Accounts
-
-| Field | Test Data Used | Notes |
-| :--- | :--- | :--- |
-| **Email Address** | `m.aashish526+<timestamp>@gmail.com` | Uses Gmail `+` aliasing. Unique per run, delivers to main inbox. |
-| **First Name** | `John1` | Dummy data |
-| **Last Name** | `Doe` | Dummy data |
-| **Phone Number** | `9825186228` | Dummy data |
-| **Password** | `password@!12As` | Meets standard complexity requirements |
-| **Agency Name** | `agency1` | Dummy data |
-| **Role** | `admin` | Dummy data |
-| **Country** | `France` | Selected via dropdown |
-| **Experience** | `1 year` | Selected via dropdown |
-| **Students Recruited**| `100` | Dummy data |
-| **Focus Area** | `Admission` | Dummy data |
-| **Success Metrics** | `90` | Dummy data |
-| **Services** | Career Counseling, Admission Apps, Visa Processing, Test Prepration | Checkboxes selected |
-| **Business Reg. No.** | `2` | Dummy data |
-| **Preferred Countries**| Universities, Colleges | Selected via dropdown & checkboxes |
-| **Certification** | `ICEF` | Dummy data |
-| **File Uploads** | `logo.svg` | **Auto-generated** by the script if missing. No manual file needed. |
-
----
-
 ## Run the Tests
 
 Ensure your virtual environment is activated (`.venv\Scripts\activate`).
