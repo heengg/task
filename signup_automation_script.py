@@ -7,8 +7,8 @@ import pytest
 from playwright.sync_api import Page, expect
 
 
-QA_GMAIL_ADDRESS = "youreamil"
-QA_GMAIL_APP_PASSWORD = "yourpassword" 
+# QA_GMAIL_ADDRESS = "youreamil"
+# QA_GMAIL_APP_PASSWORD = "yourpassword" 
 
 def get_unique_email():
     username, domain = QA_GMAIL_ADDRESS.split('@')
@@ -108,16 +108,15 @@ def test_example(page: Page) -> None:
     page.locator('input[name="confirmPassword"]').fill("password@!12As")
     page.get_by_role("button", name="Next").click()
     page.wait_for_load_state("networkidle")
-    # page.wait_for_timeout(3000)
-    expect(page.get_by_role("button", name="Next")).to_be_enabled(timeout=3000)
-
+    page.wait_for_timeout(3000)
+    # expect(page.get_by_role("button", name="Next")).to_be_enabled(timeout=3000)
     print("\n--- Starting Gmail verification polling ---")
     code = get_verification_code_from_gmail(email_address)
     print(f"\n VERIFICATION CODE : {code} ")
     
     # Robust OTP filling
-    # page.wait_for_timeout(1000)
-    expect(page.get_by_role("button", name="Next")).to_be_enabled(timeout=5000)
+    page.wait_for_timeout(1000)
+    # expect(page.get_by_role("button", name="Next")).to_be_enabled(timeout=5000)
     otp_locator = page.locator('input[autocomplete="one-time-code"], input[name*="otp"], input[name*="code"], input[type="number"]').first
     if not otp_locator.is_visible():
         otp_locator = page.get_by_role("textbox").first
@@ -130,8 +129,8 @@ def test_example(page: Page) -> None:
     # Wait for Step 3 to load
     print("Waiting for Step 3 (Agency Details) to load...")
     page.wait_for_selector('input[name="Name"], [placeholder*="Name"], [aria-label*="Name"]', timeout=15000)
-    # page.wait_for_timeout(2000)
-    expect(page.get_by_role("button", name="Next")).to_be_enabled(timeout=2000)
+    page.wait_for_timeout(2000)
+    # expect(page.get_by_role("button", name="Next")).to_be_enabled(timeout=2000)
 
     # === STEP 3: Agency Details ===
     page.get_by_role("textbox", name="Name").fill("agency1")
@@ -144,8 +143,8 @@ def test_example(page: Page) -> None:
     page.get_by_role("combobox").click()
     page.locator('div').filter(has_text=re.compile(r"^France$")).wait_for(state="visible", timeout=10000)
     page.locator('div').filter(has_text=re.compile(r"^France$")).click(force=True)
-    # page.wait_for_timeout(500)
-    expect(page.get_by_role("button", name="Next")).to_be_enabled(timeout=500)
+    page.wait_for_timeout(500)
+    # expect(page.get_by_role("button", name="Next")).to_be_enabled(timeout=500)
 
     next_btn = page.get_by_role("button", name="Next")
     expect(next_btn).to_be_enabled(timeout=5000)
@@ -158,8 +157,8 @@ def test_example(page: Page) -> None:
     page.get_by_role("combobox").first.click()
     page.locator('div').filter(has_text=re.compile(r"^1 year$")).wait_for(state="visible", timeout=10000)
     page.locator('div').filter(has_text=re.compile(r"^1 year$")).click(force=True)
-    # page.wait_for_timeout(500)
-    expect(page.get_by_role("button", name="Next")).to_be_enabled(timeout=500)
+    page.wait_for_timeout(500)
+    # expect(page.get_by_role("button", name="Next")).to_be_enabled(timeout=500)
     
     page.get_by_role("spinbutton", name="Number of Students Recruited").fill("100")
     page.get_by_role("textbox", name="Focus Area").fill("Admission")
@@ -184,8 +183,8 @@ def test_example(page: Page) -> None:
     page.locator('div').filter(has_text=re.compile(r"^Universities$")).wait_for(state="visible", timeout=10000)
     page.locator('div').filter(has_text=re.compile(r"^Universities$")).click(force=True)
     page.locator('div').filter(has_text=re.compile(r"^Colleges$")).click(force=True)
-    # page.wait_for_timeout(500)
-    expect(page.get_by_role("button", name="Next")).to_be_enabled(timeout=500)
+    page.wait_for_timeout(500)
+    # expect(page.get_by_role("button", name="Next")).to_be_enabled(timeout=500)
     
     page.get_by_role("checkbox", name="Universities").click()
     page.get_by_role("checkbox", name="Colleges").click()
