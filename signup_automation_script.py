@@ -7,8 +7,8 @@ import pytest
 from playwright.sync_api import Page, expect
 
 
-# QA_GMAIL_ADDRESS = "youreamil"
-# QA_GMAIL_APP_PASSWORD = "yourpassword" 
+QA_GMAIL_ADDRESS = "youreamil"
+QA_GMAIL_APP_PASSWORD = "yourpassword" 
 
 def get_unique_email():
     username, domain = QA_GMAIL_ADDRESS.split('@')
